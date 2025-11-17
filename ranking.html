@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ranking - HireFlow AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0f2fe;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.25rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 1.125rem;
+        }
+
+        .ranking-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e0f2fe;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(14, 165, 233, 0.15);
+            border-color: #0ea5e9;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        .rank-badge.gold {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .rank-badge.silver {
+            background: linear-gradient(135deg, #94a3b8, #64748b);
+        }
+
+        .rank-badge.bronze {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .candidate-info {
+            margin-left: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .candidate-details h3 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .candidate-meta {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .score-display {
+            text-align: right;
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .score-label {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .skills-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            color: #0369a1;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .analysis-section {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .analysis-section h4 {
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analysis-section p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .loading svg {
+            animation: spin 1s linear infinite;
+            width: 50px;
+            height: 50px;
+            stroke: #0ea5e9;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .empty-state h2 {
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        <polyline points="17 6 23 6 23 12"/>
+                    </svg>
+                </div>
+                <span>AI Ranking</span>
+            </div>
+            <a href="dashboard.html" class="btn btn-secondary">← Back</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🎯 AI Candidate Ranking</h1>
+            <p>Top candidates ranked by AI analysis</p>
+        </div>
+
+        <div id="rankingList">
+            <div class="loading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" stroke-width="4" opacity="0.25"/>
+                    <path d="M12 2a10 10 0 0 1 10 10" stroke-width="4"/>
+                </svg>
+                <p>Loading rankings...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadRankings() {
+            const container = document.getElementById('rankingList');
+            
+            try {
+                const response = await fetch('php/get_applicants.php');
+                const result = await response.json();
+                
+                if (!result.success) {
+                    throw new Error(result.message || 'Failed to load rankings');
+                }
+                
+                let applicants = result.data.applicants;
+                
+                if (applicants.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h2>No applicants yet</h2>
+                            <p>Applicants will appear here once they apply to your jobs</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // ترتيب حسب النتيجة
+                applicants.sort((a, b) => (parseFloat(b.ai_score) || 0) - (parseFloat(a.ai_score) || 0));
+                
+                const medals = ['🥇', '🥈', '🥉'];
+                const badgeClasses = ['gold', 'silver', 'bronze'];
+                
+                container.innerHTML = applicants.map((applicant, index) => {
+                    const skillsArray = applicant.skills.split(',').map(s => s.trim());
+                    const rank = index + 1;
+                    const medal = index < 3 ? medals[index] : `#${rank}`;
+                    const badgeClass = index < 3 ? badgeClasses[index] : '';
+                    
+                    return `
+                        <div class="ranking-card">
+                            <div class="rank-badge ${badgeClass}">${medal}</div>
+                            <div class="candidate-info">
+                                <div class="candidate-details">
+                                    <h3>${applicant.name}</h3>
+                                    <div class="candidate-meta">
+                                        ${applicant.experience_years} years experience • ${applicant.education || 'N/A'}
+                                    </div>
+                                </div>
+                                <div class="score-display">
+                                    <div class="score-value">${applicant.ai_score || 0}</div>
+                                    <div class="score-label">AI Score</div>
+                                </div>
+                            </div>
+                            <div class="skills-section">
+                                <div class="skills-grid">
+                                    ${skillsArray.slice(0, 6).map(skill => 
+                                        `<span class="skill-tag">${skill}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            <div class="analysis-section">
+                                <h4>🤖 AI Analysis</h4>
+                                <p>${applicant.ai_analysis || 'This candidate shows strong potential with relevant skills and experience matching the job requirements.'}</p>
+                            </div>
+                            <div class="actions">
+                                <button class="btn btn-secondary" onclick="viewProfile(${applicant.id}, '${applicant.email}', '${applicant.phone || 'N/A'}')">View Profile</button>
+                                <button class="btn btn-success" onclick="shortlist(${applicant.id}, '${applicant.name}')">Shortlist</button>
+                                <button class="btn btn-danger" onclick="reject(${applicant.id}, '${applicant.name}')">Reject</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Error loading rankings:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h2 style="color: #ef4444;">Error loading rankings</h2>
+                        <p>${error.message}</p>
+                        <p style="margin-top: 1rem; color: #64748b;">
+                            Please check:<br>
+                            1. You are logged in<br>
+                            2. Database is configured correctly<br>
+                            3. XAMPP is running
+                        </p>
+                    </div>
+                `;
+            }
+        }
+        
+        function viewProfile(id, email, phone) {
+            alert(`Applicant Profile\n\nID: ${id}\nEmail: ${email}\nPhone: ${phone}`);
+        }
+        
+        function shortlist(id, name) {
+            if (confirm(`Shortlist ${name}?`)) {
+                alert(`${name} has been shortlisted!\n\n(This would update the database in production)`);
+            }
+        }
+        
+        function reject(id, name) {
+            if (confirm(`Are you sure you want to reject ${name}?`)) {
+                alert(`${name} has been rejected.\n\n(This would update the database in production)`);
+            }
+        }
+        
+        loadRankings();
+    </script>
+</body>
+</html>

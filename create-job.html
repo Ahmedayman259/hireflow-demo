@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Job - HireFlow AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0f2fe;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .back-btn {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #475569;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+
+        .page-title p {
+            color: #64748b;
+            font-size: 1.125rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0f2fe;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border-radius: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group label span {
+            color: #ef4444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: #0f172a;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f9ff;
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            margin: 0;
+            cursor: pointer;
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        .number-controls {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .number-controls input {
+            flex: 1;
+        }
+
+        .number-btn {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .number-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3);
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(14, 165, 233, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        ::placeholder {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <span>Create Job</span>
+            </div>
+            <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>📝 Job Description Generator</h1>
+            <p>Create a comprehensive job posting with AI assistance</p>
+        </div>
+
+        <form id="jobForm" onsubmit="handleSubmit(event)">
+            <!-- Job Details -->
+            <div class="section">
+                <h2>Job Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Title<span>*</span></label>
+                        <input type="text" name="job_title" placeholder="e.g., Machine Learning Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Seniority Level<span>*</span></label>
+                        <select name="seniority" required>
+                            <option value="">Select Level</option>
+                            <option value="Entry-Level">Entry-Level</option>
+                            <option value="Mid-Level">Mid-Level</option>
+                            <option value="Senior-Level">Senior-Level</option>
+                            <option value="Lead">Lead</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Employment Type<span>*</span></label>
+                        <select name="employment_type" required>
+                            <option value="">Select Type</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Freelance">Freelance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Industry<span>*</span></label>
+                        <select name="industry" required>
+                            <option value="">Select Industry</option>
+                            <option value="AI & Data Science">AI & Data Science</option>
+                            <option value="Software Development">Software Development</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="E-commerce">E-commerce</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="section">
+                <h2>Location Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City<span>*</span></label>
+                        <input type="text" name="city" placeholder="e.g., Cairo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country<span>*</span></label>
+                        <input type="text" name="country" placeholder="e.g., Egypt" required>
+                    </div>
+                </div>
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="remote" name="remote">
+                    <label for="remote">🌍 Remote Position</label>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="section">
+                <h2>Skills & Requirements</h2>
+                <div class="form-group">
+                    <label>Required Skills (comma separated)<span>*</span></label>
+                    <textarea name="required_skills" placeholder="Python, TensorFlow, Data Analysis, SQL" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Skills (comma separated)</label>
+                    <textarea name="preferred_skills" placeholder="FastAPI, Docker, AWS"></textarea>
+                </div>
+            </div>
+
+            <!-- Experience & Education -->
+            <div class="section">
+                <h2>Experience & Education</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Minimum Years of Experience<span>*</span></label>
+                        <div class="number-controls">
+                            <input type="number" name="min_experience" value="1" min="0" max="30" required>
+                            <button type="button" class="number-btn" onclick="changeValue('min_experience', -1)">-</button>
+                            <button type="button" class="number-btn" onclick="changeValue('min_experience', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Maximum Years of Experience<span>*</span></label>
+                        <div class="number-controls">
+                            <input type="number" name="max_experience" value="3" min="0" max="30" required>
+                            <button type="button" class="number-btn" onclick="changeValue('max_experience', -1)">-</button>
+                            <button type="button" class="number-btn" onclick="changeValue('max_experience', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Minimum Education Level<span>*</span></label>
+                        <select name="education" required>
+                            <option value="">Select Level</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's">Bachelor's</option>
+                            <option value="Master's">Master's</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Field of Study (Preferred)</label>
+                        <input type="text" name="field_of_study" placeholder="Computer Science">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsibilities -->
+            <div class="section">
+                <h2>Job Responsibilities</h2>
+                <div class="form-group">
+                    <label>Enter key responsibilities (one per line)</label>
+                    <textarea name="responsibilities" rows="6" placeholder="- Design and implement machine learning models&#10;- Collaborate with cross-functional teams&#10;- Optimize model performance"></textarea>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="section">
+                <h2>Additional Information</h2>
+                <div class="form-group">
+                    <label>Salary Range (per month)</label>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select name="currency">
+                            <option value="USD">USD</option>
+                            <option value="EGP">EGP</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Minimum Salary</label>
+                        <input type="number" name="min_salary" value="0" min="0" step="100">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Maximum Salary</label>
+                        <input type="number" name="max_salary" value="5000" min="0" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Languages Required</label>
+                        <input type="text" name="languages" placeholder="English, Arabic">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Soft Skills (comma separated)</label>
+                    <textarea name="soft_skills" placeholder="Communication, Teamwork, Problem Solving"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Job Keywords (comma separated)</label>
+                    <textarea name="keywords" placeholder="ML Engineer, AI Developer, Data Scientist"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea name="notes" rows="4" placeholder="Any additional information about the position"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🚀 Create Job Posting</button>
+        </form>
+    </div>
+
+    <script>
+        function changeValue(name, delta) {
+            const input = document.querySelector(`input[name="${name}"]`);
+            const currentValue = parseInt(input.value) || 0;
+            const newValue = Math.max(0, currentValue + delta);
+            input.value = newValue;
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {};
+            
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            data.remote = document.getElementById('remote').checked ? 1 : 0;
+
+            fetch('php/create_job.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('✅ Job created successfully!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('❌ Error: ' + result.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to create job. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants - HireFlow AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0f2fe;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.25rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 1.125rem;
+        }
+
+        .applicants-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .applicant-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e0f2fe;
+            transition: all 0.3s;
+        }
+
+        .applicant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(14, 165, 233, 0.15);
+            border-color: #0ea5e9;
+        }
+
+        .applicant-header {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .applicant-info {
+            flex: 1;
+        }
+
+        .applicant-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .applicant-meta {
+            color: #64748b;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: #dbeafe;
+            color: #0369a1;
+        }
+
+        .badge-reviewed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            color: #0369a1;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .applicant-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .applicant-actions button {
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            stroke: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h2 {
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .loading svg {
+            animation: spin 1s linear infinite;
+            width: 50px;
+            height: 50px;
+            stroke: #0ea5e9;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <span>Applicants</span>
+            </div>
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn btn-secondary">← Back</a>
+                <a href="ranking.html" class="btn btn-primary">View Rankings →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📋 All Applicants</h1>
+            <p>Review candidates who applied to your job posting</p>
+        </div>
+
+        <div class="applicants-grid" id="applicantsList">
+            <div class="loading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" stroke-width="4" opacity="0.25"/>
+                    <path d="M12 2a10 10 0 0 1 10 10" stroke-width="4"/>
+                </svg>
+                <p>Loading applicants...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadApplicants() {
+            const container = document.getElementById('applicantsList');
+            
+            try {
+                const response = await fetch('php/get_applicants.php');
+                const result = await response.json();
+                
+                if (!result.success) {
+                    throw new Error(result.message || 'Failed to load applicants');
+                }
+                
+                const applicants = result.data.applicants;
+                
+                if (applicants.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <h2>No applicants yet</h2>
+                            <p>Applicants will appear here once they apply to your job posting</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const avatars = ['👨‍💻', '👩‍💼', '👨‍🔬', '👩‍💻', '👨‍🎓', '👩‍🔬', '👨‍💼', '👩‍🎓'];
+                
+                container.innerHTML = applicants.map((applicant, index) => {
+                    const skillsArray = applicant.skills.split(',').map(s => s.trim());
+                    return `
+                        <div class="applicant-card">
+                            <div class="applicant-header">
+                                <div class="avatar">${avatars[index % avatars.length]}</div>
+                                <div class="applicant-info">
+                                    <div class="applicant-name">${applicant.name}</div>
+                                    <div class="applicant-meta">${applicant.experience_years} years of experience • ${applicant.education || 'N/A'}</div>
+                                    <span class="badge ${applicant.status === 'new' ? 'badge-new' : 'badge-reviewed'}">
+                                        ${applicant.status === 'new' ? '🆕 New' : '✅ Reviewed'}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="skills-grid">
+                                ${skillsArray.slice(0, 5).map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                            <div class="applicant-actions">
+                                <button class="btn btn-secondary" onclick="alert('Email: ${applicant.email}\\nPhone: ${applicant.phone || 'N/A'}')">View CV</button>
+                                <button class="btn btn-primary" onclick="alert('Contact:\\n${applicant.email}\\n${applicant.phone || 'N/A'}')">View Profile</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Error loading applicants:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h2 style="color: #ef4444;">Error loading data</h2>
+                        <p>${error.message}</p>
+                        <p style="margin-top: 1rem; color: #64748b;">
+                            Please check:<br>
+                            1. XAMPP is running (Apache + MySQL)<br>
+                            2. Database 'hireflow_ai' exists<br>
+                            3. You are logged in
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        loadApplicants();
+    </script>
+</body>
+</html>
